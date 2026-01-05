@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan | Digital Autobiography</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #00f2ff;
+            --accent-glow: rgba(0, 242, 255, 0.3);
+            --text-main: #ffffff;
+            --text-dim: #888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.02) 50%);
+            background-size: 100% 4px; z-index: 1000; pointer-events: none;
+        }
+
+        /* 1. HERO SECTION */
+        section { 
+            min-height: 100vh; 
+            padding: 100px 10%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+            position: relative;
+        }
+
+        #hero { text-align: center; }
+        .avatar-container {
+            width: 180px; height: 180px; margin: 0 auto 40px;
+            border: 2px solid var(--accent); border-radius: 50%;
+            position: relative; animation: pulse 4s infinite;
+        }
+        .avatar-svg { width: 100%; height: 100%; padding: 20px; }
+        
+        .name { font-size: 5rem; letter-spacing: 15px; font-weight: 900; margin-bottom: 10px; }
+        .roles { color: var(--accent); letter-spacing: 5px; font-size: 0.9rem; margin-bottom: 30px; }
+        .typing { font-family: monospace; font-size: 1.5rem; color: var(--text-dim); min-height: 1.5em; }
+
+        /* 2. JOURNEY & PARALLAX */
+        .story-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 2px solid var(--accent);
+            padding: 40px; margin: 60px 0;
+            transform: translateY(50px); opacity: 0;
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .story-card.visible { transform: translateY(0); opacity: 1; }
+        h2 { color: var(--accent); text-transform: uppercase; margin-bottom: 20px; letter-spacing: 3px; }
+
+        /* 3. SKILLS GALAXY */
+        #skills-canvas {
+            width: 100%; height: 500px;
+            background: radial-gradient(circle at center, #0a0a0a, #050505);
+            border: 1px solid #111;
+        }
+
+        /* CONTACT */
+        .cta {
+            display: inline-block; padding: 15px 40px;
+            border: 1px solid var(--accent); color: var(--accent);
+            text-decoration: none; margin-top: 30px; transition: 0.3s;
+            font-weight: bold; letter-spacing: 2px;
+        }
+        .cta:hover { background: var(--accent); color: #000; box-shadow: 0 0 30px var(--accent); }
+
+        @keyframes pulse { 0% { box-shadow: 0 0 0px var(--accent-glow); } 50% { box-shadow: 0 0 30px var(--accent-glow); } 100% { box-shadow: 0 0 0px var(--accent-glow); } }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+
+    <audio id="glitch-sound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+
+    <section id="hero">
+        <div class="avatar-container">
+            <svg class="avatar-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#00f2ff" stroke-width="0.5" stroke-dasharray="2 2" />
+                <path d="M30 40 L50 10 L70 40 L50 90 Z" fill="rgba(0, 242, 255, 0.1)" stroke="#00f2ff" />
+            </svg>
+        </div>
+        <h1 class="name">ARYAN</h1>
+        <p class="roles">ENGINEER | TECH EXPLORER | AI ENTHUSIAST | CREATOR | PROBLEM SOLVER</p>
+        <div class="typing" id="typing-text"></div>
+        <a href="#journey" class="cta" onclick="playGlitch()">INITIATE NARRATIVE</a>
+    </section>
+
+    <section id="journey">
+        <div class="story-card">
+            <h2>The Origin Story</h2>
+            [span_5](start_span)<p>"I was not born with certainty. I was born with questions. While the world asked me to choose safety, I chose curiosity. While others chased shortcuts, I chose the long road - learning."[span_5](end_span)</p>
+            [span_6](start_span)<p style="margin-top:20px">"Mine began with confusion, self-doubt, and late nights. There were moments when effort gave no results. Moments when silence answered my hard work."[span_6](end_span)</p>
+        </div>
+
+        <div class="story-card">
+            <h2>Becoming</h2>
+            [span_7](start_span)<p>"Growth whispers before it roars. I failed. I restarted. I stayed. Engineering taught me logic. Failure taught me humility. Curiosity taught me speed. Discipline taught me direction."[span_7](end_span)</p>
+        </div>
+
+        <div class="story-card">
+            <h2>Skills Galaxy</h2>
+            [span_8](start_span)<p>"My skills are not decorations. They are forged under pressure. Programming gave me structure. AI gave me imagination. Electrical engineering gave me foundations. Problem-solving gave me confidence."[span_8](end_span)</p>
+            <canvas id="skills-canvas"></canvas>
+        </div>
+
+        <div class="story-card">
+            <h2>Passion & Philosophy</h2>
+            [span_9](start_span)<p>"Technology is neutral. Intention is not. I believe powerful tools need powerful ethics. Innovation without responsibility is noise. I choose depth over speed. Meaning over applause."[span_9](end_span)</p>
+        </div>
+
+        <div class="story-card">
+            <h2>Future Vision</h2>
+            [span_10](start_span)<p>"I am not racing time. I am partnering with it. I want to build systems that last. Ideas that scale. Technology that respects humanity. The future doesn't need more noise. It needs prepared minds."[span_10](end_span)</p>
+        </div>
+
+        <div class="story-card" style="text-align: center;">
+            <h2>Contact</h2>
+            [span_11](start_span)<p>"If you’ve ever doubted yourself, if you’ve ever restarted quietly, if you believe patience is power... we already speak the same language."[span_11](end_span)</p>
+            <p style="margin-top: 20px;">Email: <a href="mailto:aryanraj192002@gmail.com" style="color:var(--accent)">aryanraj192002@gmail.com</a></p>
+            <a href="https://share.google/GUy22veX7S3ySkRSK" class="cta">VIEW GITHUB</a>
+        </div>
+    </section>
+
+    <script>
+        // TYPEWRITER
+        const text = "I don't just learn technology. I become it.";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(i);
+                i++; setTimeout(type, 50);
+            }
+        }
+
+        // PARALLAX OBSERVER
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.story-card').forEach(card => observer.observe(card));
+
+        // SKILLS GALAXY CANVAS
+        const canvas = document.getElementById('skills-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        const skills = [
+            { name: "Programming", r: 100, a: 0, s: 0.01 },
+            { name: "AI", r: 150, a: 2, s: 0.007 },
+            { name: "Electrical", r: 200, a: 4, s: 0.005 },
+            { name: "Ethics", r: 70, a: 1, s: 0.015 }
+        ];
+
+        function initCanvas() {
+            w = canvas.width = canvas.offsetWidth;
+            h = canvas.height = 500;
+        }
+
+        function draw() {
+            ctx.fillStyle = "rgba(5, 5, 5, 0.2)";
+            ctx.fillRect(0, 0, w, h);
+            skills.forEach(s => {
+                const x = w/2 + Math.cos(s.a) * s.r;
+                const y = h/2 + Math.sin(s.a) * s.r;
+                ctx.fillStyle = "#00f2ff";
+                ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = "#fff"; ctx.fillText(s.name, x+10, y);
+                s.a += s.s;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        function playGlitch() { document.getElementById('glitch-sound').play(); }
+
+        window.onload = () => { initCanvas(); type(); draw(); };
+        window.onresize = initCanvas;
+    </script>
+</body>
+</html>
